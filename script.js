@@ -1,10 +1,3 @@
-var codes
-fetch('codes.json')
-    .then(res=>res.text())
-    .then(datos=>{
-        codes = JSON.parse(datos)
-    })
-
 const myModal = document.getElementById('escanerModal')
 const modal = new bootstrap.Modal('#escanerModal');
 
@@ -67,16 +60,24 @@ myModal.addEventListener('shown.bs.modal', () => {
 const codeModal = new bootstrap.Modal('#codeModal');
 const codeButtom = document.getElementById('code-button')
 
-codeButtom.addEventListener('click', () => {
+codeButtom.addEventListener('click', () => {    // Agregar la api de codigos aca
 	const codigo = document.getElementById('code')
-	if (!(codigo.value in codes)){
+	var bar_code;
+	if (false){
 		appendAlert('El codigo ingresado no existe.', 'danger')
 		codigo.value = ''
 	} else {
-		requestAPI(codes[codigo.value])
-		codeModal.hide()
-		codigo.value = ''
-	}
+		var url = `https://n8n-n8n-func.k7opof.easypanel.host/webhook/4c53a775-1c6e-4415-8d2f-78ce57cb1fa1?cod=${codigo.value}`;
+		fetch(url)
+			.then(response => response.json())  // convertir a json
+			.then(json => {
+				console.log(json.bar_code) 
+				requestAPI(json.bar_code)
+			})
+			.catch(err => console.log('Solicitud fallida', err));
+			codeModal.hide()
+			codigo.value = ''
+		}
 })
 
 
@@ -87,7 +88,7 @@ function requestAPI(code){
 		.then(response => response.json())  // convertir a json
 		.then(json => { 
 			// Make Bootstrap Card
-			
+			console.log(json)
 			const itemsContainer = document.getElementById('items-container');
 
 			const card = document.createElement('div');
