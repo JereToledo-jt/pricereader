@@ -67,7 +67,7 @@ codeButtom.addEventListener('click', () => {    // Agregar la api de codigos aca
 		appendAlert('El codigo ingresado no existe.', 'danger')
 		codigo.value = ''
 	} else {
-		var url = `https://n8n-cmyuq1zlf9ipeupkgwp7v36s.69.62.103.212.sslip.io/webhook/85f26300-c89a-4dd7-a1b6-3360894312f9?cod=${codigo.value}`;
+		var url = `https://n8n-cmyuq1zlf9ipeupkgwp7v36s.69.62.103.212.sslip.io/webhook/4c53a775-1c6e-4415-8d2f-78ce57cb1fa1?cod=${codigo.value}`;
 		fetch(url)
 			.then(response => response.json())  // convertir a json
 			.then(json => {
